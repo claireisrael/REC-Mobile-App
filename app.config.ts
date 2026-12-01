@@ -5,7 +5,7 @@ const versionCode = Number(process.env.ANDROID_VERSION_CODE ?? '2');
 
 export default ({ config }: ConfigContext): ExpoConfig => ({
   ...config,
-  name: 'REC',
+  name: 'REC & EXPO',
   slug: 'rec-mobile',
   version,
   orientation: 'portrait',
@@ -18,6 +18,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     buildNumber: String(versionCode),
     // Recommendations site is HTTP-only (no valid HTTPS cert yet).
     infoPlist: {
+      CFBundleDisplayName: 'REC & EXPO',
       NSAppTransportSecurity: {
         NSAllowsArbitraryLoads: true,
         NSExceptionDomains: {
@@ -35,6 +36,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     // Recommendations site is HTTP-only (no valid HTTPS cert yet).
     // @ts-expect-error Expo Android config types omit usesCleartextTraffic; prebuild applies it.
     usesCleartextTraffic: true,
+    label: 'REC & EXPO',
     adaptiveIcon: {
       backgroundColor: '#FFFFFF',
       foregroundImage: './assets/images/android-icon-foreground.png',
@@ -62,8 +64,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     [
       'expo-image-picker',
       {
-        photosPermission: 'Allow REC to access your photos for your profile picture.',
-        cameraPermission: 'Allow REC to use the camera for your profile picture.',
+        photosPermission: 'Allow REC & EXPO to access your photos for your profile picture.',
+        cameraPermission: 'Allow REC & EXPO to use the camera for your profile picture.',
       },
     ],
     [
